@@ -19,38 +19,46 @@
 
 ## 安装
 
-### 通过 DSH 插件管理器
+> **安装完成后还差一步。** 从 GitHub 或本地安装只是把插件加入 DSH。要真正隐藏 Windows 自带的最小化、最大化和关闭按钮，还需要执行下节的[归档补丁](#隐藏-windows-原生标题栏按钮)并完全重启一次 DSH。
 
-在 DSH 中添加或安装本地插件目录。插件会以桌面 bundle 的形式加载，安装完成后重新加载插件或按提示重启 DSH。
+### 在 DSH 内安装（推荐）
 
-### 手动安装到 Profile
+1. 启动 DSH NEXT，点击侧栏的 **插件**。
+2. 点击 **添加插件**，选择 **安装第三方插件**。
+3. 在 **包名或地址** 中填入本仓库地址：
 
-1. 将仓库目录放到 profile 的 `node_modules\dsh-mac-window`，或创建指向仓库的链接。
-2. 在 profile 的 `package.json` 的 `dependencies` 中加入：
-
-   ```json
-   "dsh-mac-window": "link:<插件目录的绝对路径，使用正斜杠>"
+   ```text
+   https://github.com/Yingbai233/dsh-mac-window
    ```
 
-3. 将 `dsh-mac-window` 加入 `dsh.profile.bundles`。
-4. 重新加载插件或重启 DSH。
+4. 点击 **安装**，等待安装完成后点击 **立即启用**。
+5. 完全退出 DSH，按下一节以管理员身份执行一次归档补丁，然后重新启动 DSH。
 
-插件的 bundle 声明如下：
+插件页会显示安装进度和 pnpm 输出；如果安装失败，请保留错误信息再排查。启用后，插件配置位于 **插件 → dsh-mac-window**。
 
-```json
-{
-  "exports": {
-    ".": { "default": "./lib/index.js" },
-    "./client": { "default": "./lib/client.js" },
-    "./cordis.patch.yml": "./cordis.patch.yml",
-    "./package.json": "./package.json"
-  },
-  "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
-    "client": { "platform": "web" }
-  }
-}
+### 使用官方 CLI（可选）
+
+已经安装 `dsh` 命令并把 `dsh`、`pnpm` 加入 `PATH` 时，可以从 GitHub 安装：
+
+```powershell
+dsh plugin --profile desktop add github:Yingbai233/dsh-mac-window -w
 ```
+
+`desktop` 是 DSH NEXT 桌面的默认 profile，也是 pnpm workspace root，因此带上 `-w`。如果使用其他 profile，请替换 `--profile`。该命令会安装包并自动启用对应的 bundle；安装后完全退出 DSH，执行下节的归档补丁，再重新启动。
+
+### 从本地源码安装（开发）
+
+```powershell
+git clone https://github.com/Yingbai233/dsh-mac-window.git
+```
+
+随后在 DSH 的 **添加插件** 中输入克隆目录的绝对路径（例如 `I:\dsh-mac-window`），或者使用官方 CLI：
+
+```powershell
+dsh plugin --profile desktop add I:\dsh-mac-window -w
+```
+
+修改 `src/client.js` 后运行 `npm run build`，已安装的开发目录会通过 HMR 更新客户端；宿主端 `lib/index.js` 的修改需要重载插件才会生效。旧的 `link:` 手工安装方式仍然兼容，但普通用户不需要编辑 profile。
 
 ## 隐藏 Windows 原生标题栏按钮
 
