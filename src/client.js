@@ -18,7 +18,7 @@ window.__ModuleLoader__.load({
     const h = React.createElement
 
     const PACKAGE_NAME = 'dsh-mac-window'
-    const VERSION = '1.1.7'
+    const VERSION = '1.1.8'
     const WINDOW_ROUTE = '/plugins/dsh-mac-window/window'
     const STORAGE_KEY = 'dsh-mac-window:settings:v1'
     const REQUEST_TIMEOUT = 1500
