@@ -1,0 +1,38 @@
+{
+  "name": "dsh-mac-window",
+  "version": "1.1.7",
+  "description": "macOS-style traffic-light window controls for DeepSeek Harness on Windows, with left/right placement and macOS 15 / 26 / 27 icon sets.",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "main": "lib/index.js",
+  "icon": "./assets/icon.svg",
+  "exports": {
+    ".": { "default": "./lib/index.js" },
+    "./client": { "default": "./lib/client.js" },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "assets", "lib", "src", "tools", "vendor", "cordis.patch.yml",
+    "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": { "platform": "web" }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yingbai233/dsh-mac-window.git"
+  },
+  "homepage": "https://github.com/Yingbai233/dsh-mac-window#readme",
+  "bugs": {
+    "url": "https://github.com/Yingbai233/dsh-mac-window/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node tools/build-client.mjs",
+    "window-patch": "node tools/bundle-patch.mjs"
+  }
+}

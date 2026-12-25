@@ -1,0 +1,5 @@
+# dsh-mac-window host-plane row. The row id, package name and the id passed to
+# window.__ModuleLoader__.load in lib/client.js must all stay "dsh-mac-window".
+- insert:
+    - id: dsh-mac-window
+      name: 'dsh-mac-window'

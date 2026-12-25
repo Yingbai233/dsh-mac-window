@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+<defs>
+    <linearGradient id="minimize_grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFD059"/>
+      <stop offset="52%" stop-color="#FEBC2E"/>
+      <stop offset="100%" stop-color="#E09A12"/>
+    </linearGradient>
+    <linearGradient id="minimize_press" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D1971F"/>
+      <stop offset="100%" stop-color="#A8740B"/>
+    </linearGradient>
+    <linearGradient id="inact_grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#555861"/>
+      <stop offset="100%" stop-color="#3F414A"/>
+    </linearGradient>
+    <linearGradient id="aqua_spec" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+<rect width="16" height="16" fill="none" opacity="0"/>
+    <circle cx="8" cy="8" r="6.1" fill="url(#inact_grad)" stroke="#2E3038" stroke-width="0.7"/>
+    <ellipse cx="8" cy="5.4" rx="3.9" ry="2.2" fill="url(#aqua_spec)" opacity="0.28"/>
+    <circle cx="8" cy="8" r="5.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.5"/>
+</svg>
