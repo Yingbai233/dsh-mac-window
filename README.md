@@ -2,7 +2,7 @@
 
 适用于 Windows 版 DeepSeek Harness（DSH NEXT）的 macOS 风格窗口控制插件。它将系统标题栏的窗口按钮替换为红、黄、绿三色交通灯，支持在左上角与右上角之间切换，并提供 macOS 15、macOS 26、macOS 27 三套图标。
 
-当前版本：`1.1.8`  
+当前版本：`1.1.9`  
 许可证：[GPL-3.0-only](./LICENSE)
 
 ## 功能特性
@@ -66,12 +66,13 @@ node tools\bundle-patch.mjs hide "<DSH 安装目录>\resources\app.asar"
 
 说明：
 
-- 补丁只替换 `app.asar` 中三处等长标识符，不改变归档大小、条目偏移或完整性信息：
+- 补丁只对 `app.asar` 做四处等长替换，不改变归档大小、条目偏移或完整性信息：
   - `lib/main.js`：`titleBarOverlay` → `titleBarOverlaX`（仅主窗口选项，辅助窗口不受影响）
   - `lib/main.js`：`dsh-desktop:windows-appearance` → `dsh-desktop:windows-appearancZ`（将主进程外观监听器移到无人使用的通道，避免重载界面时触发 `setTitleBarOverlay` 异常）
+  - `lib/main.js`：`ipcMain.on(IPC.windowsAppearance,` → `ipcMain.on('macw:appearance-off',`（直接改写注册订阅处的通道名，确保旧常量缓存不会再让回调执行）
   - `lib/preload-app.cjs`：`dsh-desktop:windows-appearance` → `dsh-desktop:windows-appearancX`
 - 插件加载时会读取补丁状态；无写入权限时不会请求提权，而是在设置页提示手动执行。
-- 从 `1.1.7` 或更早版本升级时，需重新以管理员身份执行一次 `hide` 命令，为缺失的监听器补丁补齐归档，然后完整退出并重新启动 DSH。该修复保护界面热重载，也保护渲染进程中缓存的旧版 preload；仅在设置页切换插件不能更新已运行主进程中的监听器。
+- 从旧版本升级时，需重新以管理员身份执行一次 `hide` 命令补齐归档，然后完整退出并重新启动 DSH。仅在设置页切换插件不能更新已运行主进程中的监听器。
 - 恢复原状：
 
   ```powershell

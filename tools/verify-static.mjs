@@ -1,13 +1,14 @@
 import fs from 'node:fs'
 const root = 'I:/dsh-mac-window/'
-const src = fs.readFileSync(root + 'src/client.js', 'utf8')
-const built = fs.readFileSync(root + 'lib/client.js', 'utf8')
+const src = fs.readFileSync(root + 'src/client.js', 'utf8').replace(/\r\n/g, '\n')
+const built = fs.readFileSync(root + 'lib/client.js', 'utf8').replace(/\r\n/g, '\n')
 const host = fs.readFileSync(root + 'lib/index.js', 'utf8')
 const patch = fs.readFileSync(root + 'lib/bundle-patch.mjs', 'utf8')
 const pkg = JSON.parse(fs.readFileSync(root + 'package.json', 'utf8'))
 const checks = {
-  version: pkg.version === '1.1.8' && src.includes("VERSION = '1.1.8'") && built.includes("VERSION = '1.1.8'"),
+  version: pkg.version === '1.1.9' && src.includes("VERSION = '1.1.9'") && built.includes("VERSION = '1.1.9'"),
   reloadSafeListener: patch.includes('export const LISTENER_TO = \'windowsAppearance: "dsh-desktop:windows-appearancZ"\'') && patch.includes("label: 'appearance-listener'") && patch.includes("LISTENER_MARKER = 'windowsAppearance: \"'"),
+  listenerSubscriptionNeutralized: patch.includes("export const SUBSCRIPTION_FROM = 'ipcMain.on(IPC.windowsAppearance,'") && patch.includes('export const SUBSCRIPTION_TO = "ipcMain.on(\'macw:appearance-off\',"') && patch.includes("label: 'appearance-subscription'") && patch.includes("SUBSCRIPTION_MARKER = 'setTitleBarOverlay({'"),
   greenMapsToZoom: src.includes("const command = action === 'maximize' ? 'zoom' : action") && src.includes("if (command === 'zoom')"),
   dockFinderClose: host.includes('const WM_SYSCOMMAND = 0x0112') && host.includes('const SC_CLOSE = 0xf060') && host.includes('table.post(handle, WM_SYSCOMMAND, SC_CLOSE, 0)'),
   dockFinderMinimize: host.includes('const SC_MINIMIZE = 0xf020') && host.includes('table.post(handle, WM_SYSCOMMAND, SC_MINIMIZE, 0)') && host.includes('if (!posted) table.show(handle, SW_MINIMIZE)'),
